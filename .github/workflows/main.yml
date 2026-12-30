@@ -1,0 +1,71 @@
+name: Build FireCRM (Windows EXE)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Install WiX Toolset (required for .exe output)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command wix.exe -ErrorAction SilentlyContinue)) {
+            choco install wixtoolset --no-progress -y
+            Add-Content $env:GITHUB_PATH 'C:\Program Files (x86)\WiX Toolset v3.14\bin'
+          }
+
+      - name: Build JAR with Maven
+        run: mvn -B -ntp clean package -DskipTests
+
+      - name: Package Windows installer with jpackage
+        shell: pwsh
+        run: |
+          $icon = 'src/main/resources/img/logo.ico'
+          $common = @('--input','target','--name','FireCRM','--main-jar','FireCRM.jar',
+                      '--app-version','1.0','--vendor','FireCRM','--dest','dist')
+          jpackage @common --type exe --icon $icon --win-menu --win-shortcut --win-dir-chooser
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host 'EXE build failed, trying MSI...'
+            jpackage @common --type msi --icon $icon --win-menu --win-shortcut
+          }
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host 'MSI build failed, building standalone app-image folder...'
+            jpackage @common --type app-image --icon $icon
+          }
+          if (Test-Path dist) { Get-ChildItem dist | Format-Table Name,Length }
+          if ($LASTEXITCODE -ne 0) { throw 'jpackage failed for EXE, MSI and app-image' }
+
+      - name: Upload installers as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FireCRM-windows
+          path: |
+            dist/*.exe
+            dist/*.msi
+            dist/FireCRM/**
+            target/FireCRM.jar
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (on v* tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.exe
+            dist/*.msi
+            target/FireCRM.jar
