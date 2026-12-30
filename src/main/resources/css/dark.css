@@ -1,0 +1,67 @@
+/* FireCRM — حالت تاریک (روی تم اصلی اعمال می‌شود) */
+
+.root {
+    -fx-background-color: #121A2B;
+    -fx-text-fill: #D6DFEF;
+}
+
+.page { -fx-background-color: transparent; }
+.content-pane { -fx-background-color: #121A2B; }
+
+.h1 { -fx-text-fill: #EAF0FA; }
+.h2 { -fx-text-fill: #B9C7E4; }
+.lbl { -fx-text-fill: #C3CEE2; }
+.hint { -fx-text-fill: #8294B8; }
+
+.header-bar { -fx-background-color: linear-gradient(to left, #0E1729, #182B4D); }
+.sidebar { -fx-background-color: #0E1729; }
+.menu-btn { -fx-text-fill: #C3CEE2; }
+.menu-btn:hover { -fx-background-color: #1D2E4F; -fx-text-fill: white; }
+.menu-active { -fx-background-color: #F07A28; -fx-text-fill: white; }
+
+.btn-primary { -fx-background-color: #F07A28; -fx-text-fill: white; }
+.btn { -fx-background-color: #24406E; -fx-text-fill: #EAF0FA; }
+.btn:hover { -fx-background-color: #2E4F85; }
+.btn-ghost {
+    -fx-background-color: #1D2E4F;
+    -fx-text-fill: #C3CEE2;
+    -fx-border-color: #2E4F85;
+}
+.btn-ghost:hover { -fx-background-color: #24406E; }
+
+.text-field, .password-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: #1D2E4F;
+    -fx-border-color: #2E4F85;
+    -fx-text-fill: #EAF0FA;
+    -fx-prompt-text-fill: #6B7B99;
+}
+
+.data-table { -fx-background-color: #1A2438; -fx-border-color: #2E4F85; }
+.data-table .column-header { -fx-background-color: #0E1729; }
+.data-table .table-row-cell { -fx-background-color: #1A2438; -fx-border-color: transparent transparent #24406E transparent; }
+.data-table .table-row-cell:odd { -fx-background-color: #1D2B45; }
+.data-table .table-row-cell:selected { -fx-background-color: #4A3320; }
+.data-table .table-row-cell:selected .label { -fx-text-fill: white; }
+
+.stat-card, .alert-box, .toolbar, .chart {
+    -fx-background-color: #1A2438;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0.2, 0, 3);
+}
+.card-title { -fx-text-fill: #8294B8; }
+.money { -fx-text-fill: #4CC98A; }
+.c-green { -fx-text-fill: #4CC98A; }
+.c-orange { -fx-text-fill: #FFA35C; }
+.c-navy { -fx-text-fill: #B9C7E4; }
+.c-red { -fx-text-fill: #FF7B7B; }
+.h2 { -fx-text-fill: #EAF0FA; }
+.alert-item { -fx-text-fill: #C3CEE2; }
+
+.calendar { -fx-background-color: #1A2438; -fx-border-color: #2E4F85; }
+.cal-day { -fx-background-color: #24406E; -fx-text-fill: #EAF0FA; }
+.cal-day:hover { -fx-background-color: #F07A28; -fx-text-fill: white; }
+
+.login-root { -fx-background-color: linear-gradient(to bottom, #0E1729, #1D2E4F); }
+.dialog-root { -fx-background-color: #1A2438; }
+.dialog-root .header-panel { -fx-background-color: #0E1729; }
+.dialog-root .button { -fx-background-color: #F07A28; -fx-text-fill: white; }
+.scroll-bar .thumb { -fx-background-color: #2E4F85; }

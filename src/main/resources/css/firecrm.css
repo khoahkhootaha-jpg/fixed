@@ -1,0 +1,264 @@
+/* ============================================================
+   FireCRM — تم اصلی (سرمه‌ای/نارنجی حرفه‌ای)
+   ============================================================ */
+
+.root {
+    -fx-font-family: "Vazirmatn", "Segoe UI", "Tahoma";
+    -fx-font-size: 13px;
+    -fx-background-color: #F2F4F8;
+    -fx-text-fill: #1C2740;
+}
+
+.page {
+    -fx-padding: 16;
+    -fx-background-color: transparent;
+}
+
+/* ---------- هدر و منوی کناری ---------- */
+.header-bar {
+    -fx-background-color: linear-gradient(to left, #182B4D, #24406E);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);
+}
+.header-store {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.sidebar {
+    -fx-background-color: #182B4D;
+    -fx-padding: 12 8 12 8;
+}
+.brand-name {
+    -fx-text-fill: #FF8A3C;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.brand-desc {
+    -fx-text-fill: #AFC0DE;
+    -fx-font-size: 11px;
+}
+
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #D6DFEF;
+    -fx-alignment: CENTER-RIGHT;
+    -fx-padding: 9 12 9 12;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.menu-btn:hover {
+    -fx-background-color: #24406E;
+    -fx-text-fill: white;
+}
+.menu-active {
+    -fx-background-color: #F07A28;
+    -fx-text-fill: white !important;
+    -fx-font-weight: bold;
+}
+
+.content-pane {
+    -fx-background-color: #F2F4F8;
+}
+.content-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- دکمه‌ها ---------- */
+.btn, .btn-primary, .btn-danger, .btn-ghost {
+    -fx-background-radius: 8;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+    -fx-font-size: 12.5px;
+}
+.btn-primary {
+    -fx-background-color: #F07A28;
+    -fx-text-fill: white;
+}
+.btn-primary:hover { -fx-background-color: #FF8A3C; }
+
+.btn {
+    -fx-background-color: #24406E;
+    -fx-text-fill: white;
+}
+.btn:hover { -fx-background-color: #2E4F85; }
+
+.btn-danger {
+    -fx-background-color: #B23A3A;
+    -fx-text-fill: white;
+}
+.btn-danger:hover { -fx-background-color: #CC4444; }
+
+.btn-ghost {
+    -fx-background-color: white;
+    -fx-text-fill: #24406E;
+    -fx-border-color: #C3CEE2;
+    -fx-border-radius: 8;
+}
+.btn-ghost:hover { -fx-background-color: #E9EEF7; }
+
+/* ---------- تایپوگرافی ---------- */
+.h1 {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #182B4D;
+}
+.h2 {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #24406E;
+}
+.lbl {
+    -fx-text-fill: #3A4A6B;
+}
+.hint {
+    -fx-text-fill: #6B7B99;
+    -fx-font-size: 11.5px;
+}
+.money {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C7C4C;
+    -fx-font-size: 13px;
+}
+
+/* ---------- فرم‌ها ---------- */
+.form { -fx-hgap: 12; }
+
+.text-field, .password-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #C3CEE2;
+    -fx-padding: 6 10 6 10;
+}
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-border-color: #F07A28;
+}
+.text-area { -fx-pref-height: 60; }
+
+/* ---------- جدول‌ها ---------- */
+.data-table {
+    -fx-background-color: white;
+    -fx-border-color: #D8DFEC;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+.data-table .column-header {
+    -fx-background-color: #182B4D;
+    -fx-size: 36;
+}
+.data-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.data-table .table-row-cell {
+    -fx-border-color: transparent transparent #ECEFF5 transparent;
+    -fx-padding: 4 6 4 6;
+}
+.data-table .table-row-cell:odd { -fx-background-color: #F7F9FC; }
+.data-table .table-row-cell:selected { -fx-background-color: #FFE8D6; }
+.data-table .table-row-cell:selected .label { -fx-text-fill: #182B4D; }
+
+/* ---------- کارت‌های داشبورد ---------- */
+.cards-grid { -fx-hgap: 12; -fx-vgap: 12; }
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(24,43,77,0.12), 10, 0.2, 0, 3);
+    -fx-min-width: 220;
+}
+.card-title {
+    -fx-text-fill: #6B7B99;
+    -fx-font-size: 12px;
+}
+.card-value {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+.c-green { -fx-text-fill: #1C7C4C; }
+.c-orange { -fx-text-fill: #C05A10; }
+.c-navy { -fx-text-fill: #182B4D; }
+.c-red { -fx-text-fill: #A32B2B; }
+
+/* ---------- جعبه هشدار ---------- */
+.alert-box {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 12;
+    -fx-min-width: 330;
+    -fx-effect: dropshadow(gaussian, rgba(24,43,77,0.12), 10, 0.2, 0, 3);
+}
+.alert-item { -fx-text-fill: #3A4A6B; -fx-font-size: 12px; }
+
+/* ---------- نمودارها ---------- */
+.chart {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(24,43,77,0.12), 10, 0.2, 0, 3);
+}
+.chart-title { -fx-font-size: 13px; -fx-text-fill: #182B4D; -fx-font-weight: bold; }
+.chart .axis { -fx-tick-label-font-size: 10px; }
+.chart .data0.default-color0.chart-bar { -fx-background-color: #F07A28; }
+.chart .chart-legend { -fx-background-color: transparent; }
+
+/* ---------- نوار ابزار ---------- */
+.toolbar {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(24,43,77,0.08), 6, 0.1, 0, 2);
+}
+
+/* ---------- صفحه ورود ---------- */
+.login-root {
+    -fx-background-color: linear-gradient(to bottom, #182B4D, #2E4F85);
+}
+.login-title {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+}
+.login-root .hint { -fx-text-fill: #AFC0DE; }
+.login-root .text-field, .login-root .password-field {
+    -fx-background-color: white;
+}
+
+/* ---------- تقویم شمسی ---------- */
+.calendar {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #C3CEE2;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 14, 0.2, 0, 4);
+}
+.cal-dow { -fx-text-fill: #6B7B99; -fx-font-size: 11px; -fx-alignment: center; }
+.cal-day {
+    -fx-background-color: #EEF2F9;
+    -fx-background-radius: 6;
+    -fx-padding: 4 6 4 6;
+    -fx-cursor: hand;
+}
+.cal-day:hover { -fx-background-color: #F07A28; -fx-text-fill: white; }
+.date-field { -fx-pref-width: 120; }
+
+/* ---------- دیالوگ ---------- */
+.dialog-root {
+    -fx-background-color: #F2F4F8;
+    -fx-padding: 8;
+}
+.dialog-root .header-panel { -fx-background-color: #182B4D; }
+.dialog-root .header-panel .label { -fx-text-fill: white; }
+.dialog-root .button {
+    -fx-background-color: #24406E;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 6 14 6 14;
+}
+.dialog-root .button:hover { -fx-background-color: #2E4F85; }
+
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #AFC0DE; -fx-background-radius: 6; }
+.scroll-bar .track { -fx-background-color: transparent; }
+
+.separator .line { -fx-border-color: #2E4F85; }
